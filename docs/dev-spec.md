@@ -1028,7 +1028,7 @@ evaluation:
 | J | 模型适配器 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | OpenAI-compatible LLM/Embedding、批处理、维度校验与有界重试 |
 | K | Chroma 稠密索引 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | PersistentClient、幂等 upsert、过滤删除与 Embedding 指纹 |
 | L | BM25 稀疏索引 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | BM25、英中分词、原子快照、校验恢复与版本删除 |
-| M | RRF 融合 | 未开始 | TBD | TBD | TBD | — | — |
+| M | RRF 融合 | 已完成 | 2026-07-13 | 2026-07-13 | Codex | 2/2 | `feat: add reciprocal rank fusion` |
 | N | 双模式重排 | 未开始 | TBD | TBD | TBD | — | — |
 | O | 上下文预算与引用 | 未开始 | TBD | TBD | TBD | — | — |
 | P | 查询应用服务 | 未开始 | TBD | TBD | TBD | — | — |
