@@ -32,3 +32,9 @@ class ScoredChunk:
 class EmbeddedChunk:
     chunk: Chunk
     embedding: tuple[float, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class UpsertResult:
+    created: int
+    updated: int

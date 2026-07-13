@@ -33,6 +33,7 @@ packages = ["src/modular_rag"]
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers --strict-config"
 testpaths = ["tests"]
+pythonpath = ["tests"]
 asyncio_mode = "auto"
 markers = [
   "external: requires an external model or service",

@@ -11,6 +11,12 @@ class EvaluationSample:
 
 
 @dataclass(frozen=True, slots=True)
+class EvaluationDataset:
+    name: str
+    samples: tuple[EvaluationSample, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class MetricResult:
     name: str
     value: float
