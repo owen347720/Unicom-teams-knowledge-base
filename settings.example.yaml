@@ -1,0 +1,8 @@
+models:
+  llm:
+    provider: openai_compatible
+    base_url: ${RAG_LLM_BASE_URL}
+    api_key: ${RAG_LLM_API_KEY}
+    model: ${RAG_LLM_MODEL}
+    timeout_seconds: 60
+    max_retries: 2

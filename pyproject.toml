@@ -10,7 +10,11 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 authors = [{ name = "modular-rag contributors" }]
-dependencies = []
+dependencies = [
+  "pydantic>=2.10",
+  "pydantic-settings>=2.7",
+  "pyyaml>=6.0",
+]
 
 [dependency-groups]
 dev = [
@@ -20,6 +24,7 @@ dev = [
   "pytest-asyncio>=0.25",
   "pytest-cov>=6.0",
   "ruff>=0.9",
+  "types-pyyaml>=6.0",
 ]
 
 [tool.hatch.build.targets.wheel]
