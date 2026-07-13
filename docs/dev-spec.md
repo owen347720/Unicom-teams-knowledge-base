@@ -1022,7 +1022,7 @@ evaluation:
 | D | 端口契约与 Fakes | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | 8 类端口、确定性 Fakes、8 个契约测试 |
 | E | SQLite 持久化 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | WAL/外键/超时、文档仓储、任务乐观锁、迁移基线 |
 | F | Trace 与日志隔离 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | JSONL、递归脱敏、TraceService、stderr 隔离 |
-| G | MarkItDown 文档解析 | 未开始 | TBD | TBD | TBD | — | — |
+| G | MarkItDown 文档解析 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | MarkItDown 封装、Markdown 标准化、PyMuPDF 图片提取 |
 | H | 图片描述与缓存 | 未开始 | TBD | TBD | TBD | — | — |
 | I | 结构感知智能分块 | 未开始 | TBD | TBD | TBD | — | — |
 | J | 模型适配器 | 未开始 | TBD | TBD | TBD | — | — |
