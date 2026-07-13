@@ -43,9 +43,10 @@ class FakeVisionProvider:
     def __init__(self, *, result: ImageDescription) -> None:
         self.result = result
         self.fail_with: DomainError | None = None
+        self.calls: list[ImageInput] = []
 
     async def describe_image(self, image: ImageInput) -> ImageDescription:
-        del image
+        self.calls.append(image)
         if self.fail_with is not None:
             raise self.fail_with
         return self.result

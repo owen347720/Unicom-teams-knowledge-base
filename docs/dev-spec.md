@@ -1023,7 +1023,7 @@ evaluation:
 | E | SQLite 持久化 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | WAL/外键/超时、文档仓储、任务乐观锁、迁移基线 |
 | F | Trace 与日志隔离 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | JSONL、递归脱敏、TraceService、stderr 隔离 |
 | G | MarkItDown 文档解析 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | MarkItDown 封装、Markdown 标准化、PyMuPDF 图片提取 |
-| H | 图片描述与缓存 | 未开始 | TBD | TBD | TBD | — | — |
+| H | 图片描述与缓存 | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | 内容哈希缓存、并发限制、失败降级、结构化描述 |
 | I | 结构感知智能分块 | 未开始 | TBD | TBD | TBD | — | — |
 | J | 模型适配器 | 未开始 | TBD | TBD | TBD | — | — |
 | K | Chroma 稠密索引 | 未开始 | TBD | TBD | TBD | — | — |
