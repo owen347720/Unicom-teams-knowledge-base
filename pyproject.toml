@@ -24,8 +24,12 @@ dependencies = [
   "pydantic-settings>=2.7",
   "pyyaml>=6.0",
   "sqlalchemy>=2.0",
+  "streamlit>=1.58,<2",
   "typer>=0.16,<1",
 ]
+
+[project.entry-points."modular_rag.dashboard"]
+app = "modular_rag.interfaces.dashboard.app:create_dashboard"
 
 [project.scripts]
 modular-rag = "modular_rag.interfaces.cli.app:main"
