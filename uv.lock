@@ -1031,6 +1031,7 @@ dependencies = [
     { name = "pymupdf" },
     { name = "pyyaml" },
     { name = "sqlalchemy" },
+    { name = "typer" },
 ]
 
 [package.dev-dependencies]
@@ -1059,6 +1060,7 @@ requires-dist = [
     { name = "pymupdf", specifier = ">=1.25" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "sqlalchemy", specifier = ">=2.0" },
+    { name = "typer", specifier = ">=0.16,<1" },
 ]
 
 [package.metadata.requires-dev]

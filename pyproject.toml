@@ -24,7 +24,11 @@ dependencies = [
   "pydantic-settings>=2.7",
   "pyyaml>=6.0",
   "sqlalchemy>=2.0",
+  "typer>=0.16,<1",
 ]
+
+[project.scripts]
+modular-rag = "modular_rag.interfaces.cli.app:main"
 
 [dependency-groups]
 dev = [
