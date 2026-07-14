@@ -1037,7 +1037,7 @@ evaluation:
 | S | CLI | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | 六类运维命令、JSON 输出、稳定退出码与依赖注入测试 |
 | T | Dashboard | 已完成 | Codex | 2026-07-13 | 2026-07-13 | 2026-07-13 | 五页 Streamlit 导航、工业台账视觉系统、视图端口与 AppTest |
 | U | 自定义检索指标 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 黄金 JSONL、Hit Rate、Recall、MRR、nDCG 与双指纹报告 |
-| V | Ragas | 未开始 | TBD | TBD | TBD | — | — |
+| V | Ragas | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | optional extra、当前单轮 Schema、统一报告、费用字段与错误隔离 |
 | W | 评估管理 | 未开始 | TBD | TBD | TBD | — | — |
 | X | 文档与面试题 | 未开始 | TBD | TBD | TBD | — | — |
 | Y | Docker Compose | 未开始 | TBD | TBD | TBD | — | — |

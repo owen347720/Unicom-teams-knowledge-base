@@ -34,6 +34,9 @@ app = "modular_rag.interfaces.dashboard.app:create_dashboard"
 [project.scripts]
 modular-rag = "modular_rag.interfaces.cli.app:main"
 
+[project.optional-dependencies]
+evaluation = ["ragas>=0.4,<1"]
+
 [dependency-groups]
 dev = [
   "mypy>=1.14",
