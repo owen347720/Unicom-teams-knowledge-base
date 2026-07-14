@@ -121,8 +121,7 @@ class QueryPipeline:
                 generated = await self._llm.generate(
                     GenerationRequest(
                         system_prompt=(
-                            "仅根据证据回答。每个事实使用 [S数字] 标注来源; "
-                            "证据不足时明确说明。"
+                            "仅根据证据回答。每个事实使用 [S数字] 标注来源; 证据不足时明确说明。"
                         ),
                         prompt=f"问题: {request.question}\n\n证据:\n{bundle.context}",
                         temperature=0.0,

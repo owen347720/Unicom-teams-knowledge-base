@@ -47,8 +47,7 @@ class LLMReranker:
     @staticmethod
     def _build_prompt(query: str, chunks: Sequence[ScoredChunk]) -> str:
         candidates = [
-            {"chunk_id": item.chunk.id, "text": item.chunk.retrieval_text}
-            for item in chunks
+            {"chunk_id": item.chunk.id, "text": item.chunk.retrieval_text} for item in chunks
         ]
         return f"Query: {query}\nCandidates:\n{json.dumps(candidates, ensure_ascii=False)}"
 

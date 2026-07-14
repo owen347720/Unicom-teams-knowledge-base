@@ -1,5 +1,10 @@
 """Streamlit multipage router."""
 
+import asyncio
+from os import getenv
+from pathlib import Path
+from typing import TYPE_CHECKING
+
 import streamlit as st
 
 from modular_rag.interfaces.dashboard.data import DashboardData, EmptyDashboardData
@@ -11,6 +16,9 @@ from modular_rag.interfaces.dashboard.pages import (
     render_traces,
     set_dashboard_data,
 )
+
+if TYPE_CHECKING:
+    from modular_rag.bootstrap import ApplicationContainer
 
 
 def create_dashboard(data: DashboardData | None = None) -> None:
@@ -33,5 +41,20 @@ def create_dashboard(data: DashboardData | None = None) -> None:
     page.run()
 
 
+@st.cache_resource
+def _configured_container(settings_path: str) -> "ApplicationContainer":
+    from modular_rag.bootstrap import build_container
+    from modular_rag.infrastructure.config.loader import load_settings
+
+    return asyncio.run(build_container(load_settings(Path(settings_path))))
+
+
+def run_configured_dashboard() -> None:
+    """Render the dashboard with the same configured services as CLI and MCP."""
+
+    settings_path = getenv("RAG_SETTINGS_PATH", "settings.yaml")
+    create_dashboard(_configured_container(settings_path).dashboard)
+
+
 if __name__ == "__main__":
-    create_dashboard()
+    run_configured_dashboard()

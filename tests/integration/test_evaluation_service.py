@@ -44,9 +44,7 @@ async def test_evaluation_service_persists_compares_and_checks_thresholds(
         thresholds={"mrr": 0.8, "hit_rate@5": 0.9},
     )
     dataset_path = tmp_path / "golden.jsonl"
-    dataset_path.write_text(
-        '{"question":"q","relevant_chunk_ids":["c1"]}\n', encoding="utf-8"
-    )
+    dataset_path.write_text('{"question":"q","relevant_chunk_ids":["c1"]}\n', encoding="utf-8")
 
     baseline = await service.run_path(dataset_path)
     current = await service.run_path(dataset_path)
@@ -78,9 +76,7 @@ async def test_comparison_rejects_incompatible_dataset_or_settings(tmp_path: Pat
     second = EvaluationReport("two", "b" * 64, "s" * 64, (MetricResult("mrr", 0.6),))
     await repository.save(first)
     await repository.save(second)
-    service = EvaluationService(
-        evaluator=SequenceEvaluator(), repository=repository, thresholds={}
-    )
+    service = EvaluationService(evaluator=SequenceEvaluator(), repository=repository, thresholds={})
 
     with pytest.raises(ValueError, match="same dataset and settings"):
         await service.compare_runs("one", "two")

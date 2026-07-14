@@ -124,9 +124,7 @@ async def test_failed_ingestion_persists_checkpoint_and_retry_recovers(tmp_path:
 
     with pytest.raises(DomainError, match="vector unavailable"):
         await service.ingest(IngestCommand(source=source))
-    failed = await states.find_version_for_source(
-        source.resolve().as_uri(), pipeline_version="v1"
-    )
+    failed = await states.find_version_for_source(source.resolve().as_uri(), pipeline_version="v1")
     assert failed is not None and failed.status is IngestionStatus.FAILED
 
     vector.fail = False

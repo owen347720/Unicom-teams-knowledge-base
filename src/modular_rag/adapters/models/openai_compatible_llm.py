@@ -28,6 +28,7 @@ class OpenAICompatibleLLM:
         self._client = client or httpx.AsyncClient(
             timeout=timeout_seconds,
             headers={"Authorization": f"Bearer {api_key}"},
+            trust_env=False,
         )
 
     async def generate(self, request: GenerationRequest) -> GenerationResult:
@@ -63,6 +64,9 @@ class OpenAICompatibleLLM:
                 safe_message="生成模型调用失败",
                 details={"model": self._model},
             ) from error
+
+    async def aclose(self) -> None:
+        await self._client.aclose()
 
 
 def _optional_int(value: object) -> int | None:

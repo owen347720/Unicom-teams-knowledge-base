@@ -108,9 +108,7 @@ async def test_query_pipeline_returns_answer_evidence_citations_and_trace() -> N
 @pytest.mark.asyncio
 async def test_query_pipeline_returns_explicit_empty_result_without_generation() -> None:
     llm = FakeLLMProvider(responses=["must not be used"])
-    pipeline = _pipeline(
-        sparse=FakeSparseRetriever(), dense=StaticVectorStore(), llm=llm
-    )
+    pipeline = _pipeline(sparse=FakeSparseRetriever(), dense=StaticVectorStore(), llm=llm)
 
     result = await pipeline.query(QueryRequest(question="missing"))
 

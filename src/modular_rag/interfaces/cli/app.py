@@ -4,10 +4,9 @@ import asyncio
 import json
 from collections.abc import Callable, Coroutine, Mapping
 from dataclasses import dataclass
-from importlib import import_module
-from os import environ
+from os import getenv
 from pathlib import Path
-from typing import Annotated, Any, NoReturn, Protocol, cast
+from typing import Annotated, Any, NoReturn, Protocol
 
 import typer
 
@@ -180,17 +179,15 @@ def _emit(payload: object, json_output: bool, *, human: str) -> None:
     typer.echo(json.dumps(payload, ensure_ascii=False) if json_output else human)
 
 
-def _load_external_services() -> CliServices:
-    factory_path = environ.get("MODULAR_RAG_SERVICE_FACTORY")
-    if not factory_path or ":" not in factory_path:
-        raise RuntimeError(
-            "set MODULAR_RAG_SERVICE_FACTORY=module:function until the runtime "
-            "bootstrap is configured"
-        )
-    module_name, function_name = factory_path.split(":", maxsplit=1)
-    factory = getattr(import_module(module_name), function_name)
-    return cast(CliServices, factory())
-
-
 def main() -> None:
-    create_cli(_load_external_services())()
+    """Build the configured application and run the local CLI."""
+
+    from modular_rag.bootstrap import build_container
+    from modular_rag.infrastructure.config.loader import load_settings
+
+    settings_path = Path(getenv("RAG_SETTINGS_PATH", "settings.yaml"))
+    container = asyncio.run(build_container(load_settings(settings_path)))
+    try:
+        create_cli(container.cli)()
+    finally:
+        asyncio.run(container.close())

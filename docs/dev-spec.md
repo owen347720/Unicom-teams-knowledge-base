@@ -1039,7 +1039,7 @@ evaluation:
 | U | 自定义检索指标 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 黄金 JSONL、Hit Rate、Recall、MRR、nDCG 与双指纹报告 |
 | V | Ragas | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | optional extra、当前单轮 Schema、统一报告、费用字段与错误隔离 |
 | W | 评估管理 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | SQLite 报告、同指纹比较、配置阈值门禁、CLI/Dashboard 联动与二次确认 |
-| X | 文档与面试题 | 未开始 | TBD | TBD | TBD | — | — |
+| X | 文档与面试题 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 83 tests passed；组合根、架构/数据流/配置/运维文档完成 |
 | Y | Docker Compose | 未开始 | TBD | TBD | TBD | — | — |
 | Z | 发布验收 | 未开始 | TBD | TBD | TBD | — | — |
 

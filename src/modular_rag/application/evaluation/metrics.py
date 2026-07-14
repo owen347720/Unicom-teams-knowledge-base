@@ -47,9 +47,7 @@ def mrr(rankings: Sequence[Sequence[str]], relevant: Sequence[Set[str]]) -> floa
     return sum(reciprocal_ranks) / len(reciprocal_ranks)
 
 
-def ndcg_at_k(
-    rankings: Sequence[Sequence[str]], relevant: Sequence[Set[str]], *, k: int
-) -> float:
+def ndcg_at_k(rankings: Sequence[Sequence[str]], relevant: Sequence[Set[str]], *, k: int) -> float:
     _validate(rankings, relevant, k)
     scores: list[float] = []
     for ranking, expected in zip(rankings, relevant, strict=True):

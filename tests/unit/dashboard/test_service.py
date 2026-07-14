@@ -36,11 +36,7 @@ class Ingestion:
 class Evaluations:
     async def list_reports(self, *, limit: int = 50) -> list[EvaluationReport]:
         del limit
-        return [
-            EvaluationReport(
-                "e1", "d" * 64, "s" * 64, (MetricResult("mrr", 0.8),)
-            )
-        ]
+        return [EvaluationReport("e1", "d" * 64, "s" * 64, (MetricResult("mrr", 0.8),))]
 
     def check_thresholds(self, report: EvaluationReport) -> QualityGate:
         del report

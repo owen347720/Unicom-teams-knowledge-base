@@ -31,6 +31,7 @@ class OpenAICompatibleEmbedding:
         self._client = client or httpx.AsyncClient(
             timeout=timeout_seconds,
             headers={"Authorization": f"Bearer {api_key}"},
+            trust_env=False,
         )
 
     async def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
@@ -74,3 +75,6 @@ class OpenAICompatibleEmbedding:
                     details={"expected": self._dimensions, "actual": len(embedding)},
                 )
         return embeddings
+
+    async def aclose(self) -> None:
+        await self._client.aclose()

@@ -6,6 +6,32 @@ models:
     model: ${RAG_LLM_MODEL}
     timeout_seconds: 60
     max_retries: 2
+  embedding:
+    provider: openai_compatible
+    base_url: ${RAG_EMBEDDING_BASE_URL}
+    api_key: ${RAG_EMBEDDING_API_KEY}
+    model: ${RAG_EMBEDDING_MODEL}
+    timeout_seconds: 60
+    max_retries: 2
+
+storage:
+  data_dir: ./data
+
+chunking:
+  chunk_size: 1000
+  chunk_overlap: 150
+  min_chunk_size: 120
+
+retrieval:
+  top_k: 8
+  rrf_k: 60
+  context_max_tokens: 6000
+
+observability:
+  trace_path: ./data/traces/events.jsonl
+
+mcp:
+  allow_write_tools: false
 
 evaluation:
   provider: custom

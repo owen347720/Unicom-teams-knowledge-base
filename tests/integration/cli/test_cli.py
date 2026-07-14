@@ -29,9 +29,7 @@ class StubIngestionService:
     async def ingest(self, command: IngestCommand) -> IngestionResult:
         now = datetime.now(UTC)
         document = Document("doc-1", command.title or "Guide", command.source.as_uri(), now)
-        version = DocumentVersion(
-            "ver-1", "doc-1", "0" * 64, "v1", IngestionStatus.COMPLETED, now
-        )
+        version = DocumentVersion("ver-1", "doc-1", "0" * 64, "v1", IngestionStatus.COMPLETED, now)
         return IngestionResult(document, version, ())
 
     async def delete(self, document_id: str) -> None:

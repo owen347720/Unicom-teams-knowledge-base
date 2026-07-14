@@ -17,9 +17,7 @@ class SqliteEvaluationRepository:
 
     async def save(self, report: EvaluationReport) -> None:
         payload = {
-            "metrics": [
-                {"name": metric.name, "value": metric.value} for metric in report.metrics
-            ],
+            "metrics": [{"name": metric.name, "value": metric.value} for metric in report.metrics],
             "metadata": dict(report.metadata),
         }
         async with self._session_factory() as session, session.begin():
@@ -58,8 +56,7 @@ class SqliteEvaluationRepository:
             dataset_fingerprint=record.dataset_fingerprint,
             settings_fingerprint=record.settings_fingerprint,
             metrics=tuple(
-                MetricResult(name=str(row["name"]), value=float(row["value"]))
-                for row in rows
+                MetricResult(name=str(row["name"]), value=float(row["value"])) for row in rows
             ),
             metadata=cast(dict[str, object], payload.get("metadata", {})),
         )

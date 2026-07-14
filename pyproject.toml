@@ -33,6 +33,7 @@ app = "modular_rag.interfaces.dashboard.app:create_dashboard"
 
 [project.scripts]
 modular-rag = "modular_rag.interfaces.cli.app:main"
+modular-rag-mcp = "modular_rag.entrypoints:mcp_main"
 
 [project.optional-dependencies]
 evaluation = ["ragas>=0.4,<1"]

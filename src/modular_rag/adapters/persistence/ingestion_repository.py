@@ -64,9 +64,7 @@ class SqliteIngestionRepository:
             record = (await session.scalars(statement)).first()
             return self._version(record) if record else None
 
-    async def set_status(
-        self, version_id: str, status: IngestionStatus
-    ) -> DocumentVersion:
+    async def set_status(self, version_id: str, status: IngestionStatus) -> DocumentVersion:
         async with self._session_factory() as session, session.begin():
             await session.execute(
                 update(DocumentVersionRecord)

@@ -51,9 +51,7 @@ def to_ragas_dataset(
             "retrieved_contexts": list(sample_contexts),
             "reference": sample.reference_answer,
         }
-        for sample, answer, sample_contexts in zip(
-            dataset.samples, answers, contexts, strict=True
-        )
+        for sample, answer, sample_contexts in zip(dataset.samples, answers, contexts, strict=True)
     ]
 
 

@@ -36,4 +36,3 @@ def test_rrf_handles_empty_or_single_route_deterministically() -> None:
 
     assert [item.chunk.id for item in results] == ["a", "b"]
     assert RRFFusion(rrf_k=60).fuse([]) == []
-
