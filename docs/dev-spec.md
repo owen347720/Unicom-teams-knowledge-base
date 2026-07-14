@@ -1041,7 +1041,7 @@ evaluation:
 | W | 评估管理 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | SQLite 报告、同指纹比较、配置阈值门禁、CLI/Dashboard 联动与二次确认 |
 | X | 文档与面试题 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 83 tests passed；组合根、架构/数据流/配置/运维文档完成 |
 | Y | Docker Compose | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 88 tests passed；非 root 镜像、双 profile、健康检查与持久化冒烟通过 |
-| Z | 发布验收 | 未开始 | TBD | TBD | TBD | — | — |
+| Z | 发布验收 | 已完成 | Codex | 2026-07-14 | 2026-07-14 | 2026-07-14 | 93 tests、88.15% coverage；依赖审计零漏洞；备份、基准、MCP/Dashboard 容器冒烟通过 |
 
 ## 6.4 Definition of Done
 

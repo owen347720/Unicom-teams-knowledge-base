@@ -13,7 +13,7 @@ authors = [{ name = "modular-rag contributors" }]
 dependencies = [
   "aiosqlite>=0.20",
   "alembic>=1.14",
-  "chromadb>=1.1",
+  "chromadb==0.6.3",
   "greenlet>=3.1",
   "httpx>=0.28",
   "langchain-text-splitters>=0.3",
@@ -26,6 +26,7 @@ dependencies = [
   "sqlalchemy>=2.0",
   "streamlit>=1.58,<2",
   "typer>=0.16,<1",
+  "posthog>=3,<4",
 ]
 
 [project.entry-points."modular_rag.dashboard"]
@@ -42,6 +43,7 @@ evaluation = ["ragas>=0.4,<1"]
 [dependency-groups]
 dev = [
   "mypy>=1.14",
+  "pip-audit>=2.9,<3",
   "pre-commit>=4.0",
   "pytest>=8.3",
   "pytest-asyncio>=0.25",

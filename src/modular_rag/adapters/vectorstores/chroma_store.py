@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Any, cast
 
 import chromadb
-from chromadb.api.types import Embeddings
+from chromadb.api.types import Embeddings, IncludeEnum
+from chromadb.config import Settings
 
 from modular_rag.domain.chunks import Chunk, EmbeddedChunk, ScoredChunk, UpsertResult
 from modular_rag.domain.errors import DomainError
@@ -21,7 +22,10 @@ class ChromaVectorStore:
         embedding_fingerprint: str,
     ) -> None:
         path.mkdir(parents=True, exist_ok=True)
-        self._client = chromadb.PersistentClient(path=str(path))
+        self._client = chromadb.PersistentClient(
+            path=str(path),
+            settings=Settings(anonymized_telemetry=False),
+        )
         self._collection = self._client.get_or_create_collection(
             name=collection_name,
             metadata={"embedding_fingerprint": embedding_fingerprint},
@@ -62,7 +66,7 @@ class ChromaVectorStore:
             self._collection.query(
                 query_embeddings=query_embeddings,
                 n_results=top_k,
-                include=["metadatas", "distances"],
+                include=[IncludeEnum.metadatas, IncludeEnum.distances],
             ),
         )
         ids = cast(list[list[str]], result["ids"])[0]

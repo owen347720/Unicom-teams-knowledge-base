@@ -26,14 +26,32 @@ uv run modular-rag rebuild-index
 
 ## 备份
 
-单机部署应定期备份整个 `storage.data_dir`。一致性要求高时先停止 MCP/Dashboard，再复制
-目录；至少保留 `rag.sqlite3`，之后可重建派生索引。恢复演练步骤：
+使用 SQLite 在线备份 API 创建带 SHA-256 清单的一致快照：
+
+```bash
+uv run python scripts/backup.py create ./data ./backups
+uv run python scripts/backup.py restore ./backups/backup-时间戳 ./restored-data
+```
+
+对应应用 API 是 `create_backup()` 与 `restore_backup()`。恢复目标必须为空，完整性校验失败
+会拒绝恢复。Chroma/BM25 不进入权威备份，之后从 SQLite 重建。恢复演练步骤：
 
 1. 停止所有进程并复制当前数据目录。
 2. 将备份恢复到一个新的空目录。
 3. 把 `storage.data_dir` 指向新目录并运行 `documents`。
 4. 执行 `rebuild-index`，再用固定黄金集评估。
 5. 对比文档数、active 版本数和质量门禁后再切换流量。
+
+## 性能基线
+
+发布前运行不依赖模型和网络的 RRF 热路径基准：
+
+```bash
+uv run python scripts/benchmark.py --iterations 1000 --candidates 100
+```
+
+输出是 JSON，记录耗时和每秒操作数。该结果用于发现同一机器上的显著回退，不应跨 CPU
+直接比较；真实端到端延迟还需结合 Trace 中的解析、Embedding、检索和生成阶段统计。
 
 ## 常见问题
 
