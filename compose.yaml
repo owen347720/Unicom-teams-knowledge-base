@@ -1,0 +1,57 @@
+x-rag-service: &rag-service
+  image: modular-rag:0.1.0
+  build:
+    context: .
+    target: runtime
+  environment:
+    RAG_SETTINGS_PATH: /app/settings.yaml
+    RAG_LLM_BASE_URL: ${RAG_LLM_BASE_URL:?set RAG_LLM_BASE_URL}
+    RAG_LLM_API_KEY: ${RAG_LLM_API_KEY:?set RAG_LLM_API_KEY}
+    RAG_LLM_MODEL: ${RAG_LLM_MODEL:?set RAG_LLM_MODEL}
+    RAG_EMBEDDING_BASE_URL: ${RAG_EMBEDDING_BASE_URL:?set RAG_EMBEDDING_BASE_URL}
+    RAG_EMBEDDING_API_KEY: ${RAG_EMBEDDING_API_KEY:?set RAG_EMBEDDING_API_KEY}
+    RAG_EMBEDDING_MODEL: ${RAG_EMBEDDING_MODEL:?set RAG_EMBEDDING_MODEL}
+  volumes:
+    - ./settings.yaml:/app/settings.yaml:ro
+    - rag-data:/app/data
+  read_only: true
+  tmpfs:
+    - /tmp:size=256m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  pids_limit: 256
+  mem_limit: 2g
+  cpus: 2.0
+  restart: unless-stopped
+
+services:
+  mcp:
+    <<: *rag-service
+    profiles: [mcp]
+    command: ["modular-rag-mcp"]
+    stdin_open: true
+    restart: "no"
+
+  dashboard:
+    <<: *rag-service
+    profiles: [dashboard]
+    command: ["modular-rag-dashboard"]
+    ports:
+      - "${DASHBOARD_BIND_ADDRESS:-127.0.0.1}:8501:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  rag-data:

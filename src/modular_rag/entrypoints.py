@@ -1,12 +1,30 @@
 """Process entry points for stdio MCP and other long-running interfaces."""
 
 import asyncio
-from os import getenv
+from os import execvp, getenv
 from pathlib import Path
+from typing import NoReturn
 
 from modular_rag.bootstrap import build_container
 from modular_rag.infrastructure.config.loader import load_settings
 from modular_rag.interfaces.mcp.server import create_mcp_server, run_stdio
+
+
+def dashboard_main() -> NoReturn:
+    """Replace the current process with the configured Streamlit dashboard."""
+
+    app_path = Path(__file__).parent / "interfaces" / "dashboard" / "app.py"
+    executable = "streamlit"
+    execvp(
+        executable,
+        [
+            executable,
+            "run",
+            str(app_path),
+            "--server.address=0.0.0.0",
+            "--server.port=8501",
+        ],
+    )
 
 
 def mcp_main() -> None:

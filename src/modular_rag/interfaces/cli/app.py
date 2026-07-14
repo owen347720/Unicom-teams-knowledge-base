@@ -182,12 +182,18 @@ def _emit(payload: object, json_output: bool, *, human: str) -> None:
 def main() -> None:
     """Build the configured application and run the local CLI."""
 
-    from modular_rag.bootstrap import build_container
-    from modular_rag.infrastructure.config.loader import load_settings
+    from modular_rag.interfaces.cli.runtime import RuntimeCliServices
 
     settings_path = Path(getenv("RAG_SETTINGS_PATH", "settings.yaml"))
-    container = asyncio.run(build_container(load_settings(settings_path)))
+    runtime = RuntimeCliServices(settings_path)
+    services = CliServices(
+        query=runtime,
+        ingestion=runtime,
+        documents=runtime,
+        evaluator=runtime,
+        config_checker=runtime.check_config,
+    )
     try:
-        create_cli(container.cli)()
+        create_cli(services)()
     finally:
-        asyncio.run(container.close())
+        asyncio.run(runtime.close())

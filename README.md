@@ -79,6 +79,12 @@ uv run mypy src
 
 ## 部署
 
-本地开发与服务器部署共用同一配置模型。Docker Compose 的 Dashboard 与 stdio MCP
-profile、非 root 镜像和持久化卷将在发布阶段提供；部署细节见后续
-`docs/guides/deployment.md`。
+本地开发与服务器部署共用同一配置模型。镜像以非 root 运行，Compose 分别提供
+`dashboard` 和 `mcp` profile，并通过 `rag-data` 卷持久化。快速启动 Dashboard：
+
+```bash
+docker compose --profile dashboard up -d --build
+```
+
+stdio MCP 需要由客户端以交互方式拉起，具体命令、SSH 接入、备份和升级步骤见
+[部署指南](docs/guides/deployment.md)。
