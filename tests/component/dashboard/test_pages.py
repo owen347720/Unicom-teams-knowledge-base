@@ -51,3 +51,11 @@ def test_dashboard_pages_render_without_runtime_exceptions(
     assert app.title[0].value == title
     rendered = "\n".join(item.value for item in app.markdown)
     assert required_text in rendered
+
+
+def test_rebuild_index_requires_explicit_confirmation() -> None:
+    app = AppTest.from_function(_ingestion).run()
+
+    assert app.checkbox[0].label == "我确认要重建全部派生索引"
+    assert not app.checkbox[0].value
+    assert app.button[1].disabled

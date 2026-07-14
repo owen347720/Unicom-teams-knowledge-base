@@ -1,6 +1,6 @@
 """Validated application settings."""
 
-from pydantic import BaseModel, ConfigDict, SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 
 class LLMSettings(BaseModel):
@@ -24,9 +24,24 @@ class ModelsSettings(BaseModel):
     llm: LLMSettings
 
 
+class EvaluationSettings(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    provider: str = "custom"
+    thresholds: dict[str, float] = Field(default_factory=dict)
+
+    @field_validator("thresholds")
+    @classmethod
+    def validate_thresholds(cls, value: dict[str, float]) -> dict[str, float]:
+        if any(score < 0 or score > 1 for score in value.values()):
+            raise ValueError("evaluation thresholds must be between 0 and 1")
+        return value
+
+
 class AppSettings(BaseModel):
     """Root configuration object."""
 
     model_config = ConfigDict(frozen=True)
 
     models: ModelsSettings
+    evaluation: EvaluationSettings = Field(default_factory=EvaluationSettings)

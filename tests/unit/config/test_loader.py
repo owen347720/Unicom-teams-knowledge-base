@@ -95,3 +95,18 @@ def test_invalid_settings_are_reported_as_configuration_error(tmp_path: Path) ->
 
     with pytest.raises(ConfigurationError, match=r"models\.llm\.model"):
         load_settings(config_path)
+
+
+def test_evaluation_thresholds_are_config_driven(tmp_path: Path) -> None:
+    config_path = tmp_path / "settings.yaml"
+    _write_settings(config_path)
+    config_path.write_text(
+        config_path.read_text(encoding="utf-8")
+        + "\nevaluation:\n  provider: custom\n  thresholds:\n    mrr: 0.75\n",
+        encoding="utf-8",
+    )
+
+    settings = load_settings(config_path)
+
+    assert settings.evaluation.provider == "custom"
+    assert settings.evaluation.thresholds == {"mrr": 0.75}

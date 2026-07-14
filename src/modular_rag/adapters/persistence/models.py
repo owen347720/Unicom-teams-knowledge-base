@@ -67,3 +67,4 @@ class EvaluationRunRecord(Base):
     dataset_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
     settings_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
     report_json: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[str] = mapped_column(String(40), nullable=False)

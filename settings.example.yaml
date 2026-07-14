@@ -6,3 +6,9 @@ models:
     model: ${RAG_LLM_MODEL}
     timeout_seconds: 60
     max_retries: 2
+
+evaluation:
+  provider: custom
+  thresholds:
+    hit_rate@5: 0.80
+    mrr: 0.65

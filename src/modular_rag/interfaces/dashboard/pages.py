@@ -80,7 +80,8 @@ def render_ingestion() -> None:
     with right:
         st.markdown("### 派生索引")
         st.caption("从 active Chunk 全量重建 Chroma 与 BM25。")
-        if st.button("重建索引"):
+        confirmed = st.checkbox("我确认要重建全部派生索引")
+        if st.button("重建索引", disabled=not confirmed):
             try:
                 _data().rebuild_indexes()
                 st.success("索引已重建")
